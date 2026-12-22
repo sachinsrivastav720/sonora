@@ -1,0 +1,227 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08080b">
+  <title>SONORA — Music for every mood</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+
+<section id="authShell" class="auth-shell" aria-labelledby="authTitle">
+  <div class="auth-card">
+    <div class="auth-brand">
+      <div class="brand-icon">S</div>
+      <span>SONORA</span>
+    </div>
+    <p class="eyebrow">YOUR MUSIC. YOUR WORLD.</p>
+    <h1 id="authTitle">Welcome back</h1>
+    <p id="authDescription" class="auth-description">Sign in to continue to your music.</p>
+    <p id="authMessage" class="auth-message" role="alert" hidden></p>
+    <button id="retryBackendButton" class="small-btn auth-retry" type="button" hidden>Retry connection</button>
+
+    <form id="loginForm" class="auth-form">
+      <label for="loginEmail">Email</label>
+      <input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="loginPassword">Password</label>
+      <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+      <button class="primary-btn auth-submit" type="submit">Sign in</button>
+      <p class="auth-switch">New to SONORA? <button type="button" data-auth-mode="register">Create an account</button></p>
+    </form>
+
+    <form id="registerForm" class="auth-form" hidden>
+      <label for="registerName">Name</label>
+      <input id="registerName" name="displayName" autocomplete="name" maxlength="60" required>
+      <label for="registerEmail">Email</label>
+      <input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
+      <label for="registerPassword">Password</label>
+      <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+      <small class="password-hint">Use at least 8 characters (72-byte maximum).</small>
+      <button class="primary-btn auth-submit" type="submit">Create account</button>
+      <p class="auth-switch">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
+    </form>
+  </div>
+</section>
+
+<div class="app" id="appShell" hidden>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand-icon">S</div>
+      <span>SONORA</span>
+      <button id="sidebarToggle" class="sidebar-toggle" type="button"
+              aria-label="Collapse navigation" aria-expanded="true"
+              data-action="toggle-sidebar">
+        <span aria-hidden="true">‹</span>
+      </button>
+    </div>
+
+    <p class="side-label">MENU</p>
+    <button class="nav active" data-page="home" aria-label="Home">⌂ <span>Home</span></button>
+    <button class="nav" data-page="search" aria-label="Search">⌕ <span>Search</span></button>
+    <button class="nav" data-page="browse" aria-label="Browse">◈ <span>Browse</span></button>
+
+    <p class="side-label">YOUR LIBRARY</p>
+    <button class="nav" data-page="liked" aria-label="Liked Songs">♡ <span>Liked Songs</span></button>
+    <button class="nav" data-page="playlists" aria-label="Playlists">▤ <span>Playlists</span></button>
+    <button class="nav" data-page="recent" aria-label="Recently Played">◷ <span>Recently Played</span></button>
+
+    <div class="sidebar-bottom">
+      <div class="profile">
+        <div id="profileAvatar" class="avatar">S</div>
+        <div><b id="accountName">Music Lover</b><small>Your personal library</small></div>
+      </div>
+    </div>
+  </aside>
+
+  <main class="main">
+
+    <header class="topbar">
+      <div class="mobile-brand">SONORA</div>
+      <div class="user-menu">
+        <button id="userAvatarButton" class="user-avatar" type="button"
+                aria-label="Open account menu" aria-expanded="false"
+                aria-controls="userDropdown" data-action="toggle-user-menu">S</button>
+        <div id="userDropdown" class="user-dropdown" hidden>
+          <span id="menuAccountName" class="user-menu-name">Music Lover</span>
+          <button id="logoutButton" class="logout-button" type="button">Sign out</button>
+        </div>
+      </div>
+    </header>
+
+    <div id="content" class="content"></div>
+
+  </main>
+
+</div>
+
+<!-- Music player -->
+<footer class="music-player" id="musicPlayer" aria-label="Music player" hidden>
+  <button id="openFullPlayerButton" class="now-playing" type="button"
+          aria-label="Open full-screen player" aria-haspopup="dialog"
+          aria-expanded="false" aria-controls="fullPlayerModal">
+    <span class="now-playing-cover" id="nowPlayingCover">♫</span>
+    <span class="now-playing-info">
+      <strong id="playerTitle">Choose a song</strong>
+      <span id="playerArtist">SONORA Music</span>
+      <span id="playerStatus" class="player-status" aria-live="polite"></span>
+    </span>
+  </button>
+
+  <div class="player-center">
+    <div class="player-controls">
+      <button id="previousButton" class="player-control" type="button" aria-label="Previous song">‹</button>
+      <button id="playPauseButton" class="play-pause" type="button" aria-label="Play">▶</button>
+      <button id="nextButton" class="player-control" type="button" aria-label="Next song">›</button>
+    </div>
+    <div class="progress-row">
+      <span id="elapsedTime">0:00</span>
+      <input id="progressBar" class="progress-bar" type="range" min="0" max="100" value="0" aria-label="Song progress">
+      <span id="durationTime">0:00</span>
+    </div>
+  </div>
+
+  <div class="player-tools">
+    <button id="lyricsButton" class="lyrics-button" type="button"
+            aria-expanded="false" aria-controls="lyricsPanel">Lyrics</button>
+    <div class="volume-control">
+      <span aria-hidden="true">◖))</span>
+      <input id="volumeBar" class="volume-bar" type="range" min="0" max="100" value="80" aria-label="Volume">
+    </div>
+  </div>
+
+  <div id="youtubePlayer" class="youtube-shell" aria-hidden="true"></div>
+  <div id="youtubePlayerSecondary" class="youtube-shell" aria-hidden="true"></div>
+</footer>
+
+<div id="fullPlayerModal" class="full-player-modal" hidden>
+  <section class="full-player-dialog" role="dialog" aria-modal="true"
+           aria-labelledby="fullPlayerTitle">
+    <header class="full-player-header">
+      <button id="closeFullPlayerButton" class="full-player-close" type="button"
+              aria-label="Close player">×</button>
+    </header>
+    <div class="full-player-ad-space" aria-hidden="true"></div>
+    <div class="full-player-main">
+      <div class="full-player-artwork">
+        <img id="fullPlayerArtwork" alt="" hidden>
+        <span id="fullPlayerArtworkFallback" aria-hidden="true">♫</span>
+      </div>
+      <div class="full-player-details">
+        <div class="full-player-track">
+          <div class="full-player-track-info">
+            <h1 id="fullPlayerTitle">Choose a song</h1>
+            <p id="fullPlayerArtist">SONORA Music</p>
+          </div>
+          <button id="fullPlayerLyricsButton" class="lyrics-button" type="button"
+                  aria-expanded="false" aria-controls="lyricsPanel">Lyrics</button>
+        </div>
+        <div class="full-player-controls">
+          <button id="modalPreviousButton" class="player-control" type="button" aria-label="Previous song">‹</button>
+          <button id="modalPlayPauseButton" class="play-pause" type="button" aria-label="Play">▶</button>
+          <button id="modalNextButton" class="player-control" type="button" aria-label="Next song">›</button>
+        </div>
+        <div class="full-player-progress">
+          <input id="modalProgressBar" class="progress-bar" type="range" min="0" max="100" value="0" aria-label="Song progress">
+          <div class="full-player-time">
+            <span id="modalElapsedTime">0:00</span>
+            <span id="modalDurationTime">0:00</span>
+          </div>
+        </div>
+        <div class="player-mode-controls">
+          <button id="crossfadeToggle" class="mode-toggle" type="button" role="switch"
+                  aria-checked="true" aria-label="Crossfade">
+            <span class="mode-toggle-track" aria-hidden="true"><span></span></span>
+            <span>Crossfade</span>
+          </button>
+          <button id="shuffleToggle" class="repeat-toggle" type="button"
+                  aria-pressed="false" aria-label="Shuffle off">
+            <span aria-hidden="true">⤨</span>
+            <span id="shuffleModeLabel">Shuffle Off</span>
+          </button>
+          <button id="repeatToggle" class="repeat-toggle" type="button"
+                  aria-pressed="true" aria-label="Repeat mode: all">
+            <span aria-hidden="true">⟳</span>
+            <span id="repeatModeLabel">Repeat All</span>
+          </button>
+        </div>
+        <section class="up-next-section" aria-labelledby="upNextHeading">
+          <div class="up-next-header">
+            <h2 id="upNextHeading">Up Next</h2>
+            <span id="upNextCount">0 tracks</span>
+          </div>
+          <ol id="upNextList" class="up-next-list" aria-label="Upcoming tracks"></ol>
+        </section>
+        <label class="full-player-volume">
+          <span>Volume</span>
+          <input id="modalVolumeBar" class="volume-bar" type="range" min="0" max="100" value="80" aria-label="Volume">
+        </label>
+      </div>
+    </div>
+  </section>
+</div>
+
+<section id="lyricsPanel" class="lyrics-panel" aria-label="Genius lyrics" hidden>
+  <header class="lyrics-header">
+    <div>
+      <p class="lyrics-eyebrow">NOW PLAYING</p>
+      <h2 id="lyricsTitle">Lyrics</h2>
+      <p id="lyricsSubtitle" class="lyrics-subtitle"></p>
+    </div>
+    <button id="closeLyricsButton" class="lyrics-close" type="button" aria-label="Close lyrics">×</button>
+  </header>
+  <p id="lyricsMessage" class="lyrics-message" aria-live="polite">Choose a song to find its lyrics on Genius.</p>
+  <div id="lyricsLines" class="lyrics-lines"></div>
+</section>
+
+<div id="toast" class="toast"></div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
