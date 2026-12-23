@@ -18,6 +18,15 @@ const dataDirectory = process.env.VERCEL
   ? path.join(os.tmpdir(), "sonora")
   : path.join(__dirname, "data");
 
+// Polyfill AbortSignal.timeout for Node.js < 17.3.0
+if (!AbortSignal.timeout) {
+  AbortSignal.timeout = function timeout(ms) {
+    const controller = new AbortController();
+    setTimeout(() => controller.abort(), ms);
+    return controller.signal;
+  };
+}
+
 if (isProduction && !process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET must be set in production.");
 }
@@ -348,16 +357,21 @@ app.get("/api/music/search", requireUser, musicSearchRateLimit, async (req, res)
     });
   }
 
-  const params = new URLSearchParams({
-    part: "snippet",
-    q: query,
-    type: "video",
-    videoCategoryId: "10",
-    videoEmbeddable: "true",
-    maxResults: "18",
-    regionCode: "IN",
-    key: process.env.YOUTUBE_API_KEY
-  })
+// Define static YouTube search parameters once
+const YOUTUBE_SEARCH_STATIC_PARAMS = {
+  part: "snippet",
+  type: "video",
+  videoCategoryId: "10",
+  videoEmbeddable: "true",
+  maxResults: "18"
+};
+
+const params = new URLSearchParams({
+  ...YOUTUBE_SEARCH_STATIC_PARAMS,
+  q: query,
+  regionCode: "IN",
+  key: process.env.YOUTUBE_API_KEY
+});
 
   try {
     const signal = AbortSignal.timeout(10000);
