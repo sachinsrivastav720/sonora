@@ -357,7 +357,7 @@ app.get("/api/music/search", requireUser, musicSearchRateLimit, async (req, res)
     maxResults: "18",
     regionCode: "IN",
     key: process.env.YOUTUBE_API_KEY
-  });
+  })
 
   try {
     const signal = AbortSignal.timeout(10000);
