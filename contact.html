@@ -31,8 +31,33 @@
 
       <section class="contact-action">
         <h2>Email us</h2>
-        <p>Replace the draft address below with the official support address before publishing:</p>
         <a class="primary-btn legal-button" href="mailto:sachinsrivastav720@gmail.com?subject=SONORA%20Support%20Request">sachinsrivastav720@gmail.com</a>
+      </section>
+
+      <section class="contact-form-section">
+        <h2>Send a message</h2>
+        <form id="contactForm" class="contact-form" novalidate>
+          <div class="contact-form-row">
+            <label>
+              Name
+              <input name="name" type="text" autocomplete="name" minlength="2" maxlength="80" required>
+            </label>
+            <label>
+              Email
+              <input name="email" type="email" autocomplete="email" maxlength="254" required>
+            </label>
+          </div>
+          <label>
+            Subject
+            <input name="subject" type="text" minlength="3" maxlength="120" required>
+          </label>
+          <label>
+            Message
+            <textarea name="message" rows="6" minlength="10" maxlength="2000" required></textarea>
+          </label>
+          <p id="contactStatus" class="contact-status" role="status" aria-live="polite"></p>
+          <button id="contactSubmit" class="primary-btn" type="submit">Submit Message</button>
+        </form>
       </section>
 
       <section>
@@ -47,5 +72,6 @@
       </div>
     </article>
   </main>
+  <script src="/contact.js"></script>
 </body>
 </html>
