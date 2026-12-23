@@ -2,6 +2,7 @@ require("dotenv").config();
 
 const crypto = require("node:crypto");
 const fs = require("node:fs");
+const os = require("node:os");
 const path = require("node:path");
 const bcrypt = require("bcryptjs");
 const Database = require("better-sqlite3");
@@ -13,7 +14,9 @@ const helmet = require("helmet");
 const app = express();
 const isProduction = process.env.NODE_ENV === "production";
 const port = Number(process.env.PORT) || 3000;
-const dataDirectory = path.join(__dirname, "data");
+const dataDirectory = process.env.VERCEL
+  ? path.join(os.tmpdir(), "sonora")
+  : path.join(__dirname, "data");
 
 if (isProduction && !process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET must be set in production.");

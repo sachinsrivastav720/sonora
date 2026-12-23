@@ -37,4 +37,7 @@ node -e "console.log(require('node:crypto').randomBytes(48).toString('hex'))"
 ```
 
 Run the app behind HTTPS. Production session cookies are marked `Secure`.
-Back up the `data` directory to preserve accounts and libraries.
+On Vercel, SQLite files are written under the writable system temporary
+directory to avoid writes to the read-only deployment directory. Temporary
+storage is not persistent and may be cleared between invocations, so use a
+managed database for production accounts, sessions, and libraries.
