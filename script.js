@@ -36,6 +36,7 @@ let currentResults = [];
 let currentPage = "home";
 let currentSearchQuery = "";
 let currentPlaylist = null;
+let activeQueue = [];
 let player = null;
 let playerReady = false;
 let players = [];
@@ -313,6 +314,9 @@ function playSong(id) {
     playlists.flatMap(p => p.songs || []).find(item => item.id === id);
 
   if (!song) return;
+  if (!activeQueue.some(item => item.id === song.id)) {
+    activeQueue = [];
+  }
 
   if (!playerReady || !player) {
     toast("YouTube player is still loading. Try again shortly.");
@@ -378,6 +382,12 @@ function playSong(id) {
 function showNowPlaying(song) {
   document.getElementById("playerTitle").textContent = song.title;
   document.getElementById("playerArtist").textContent = song.artist;
+  const likeButton = document.getElementById("fullPlayerLikeButton");
+  if (likeButton) {
+    const isLiked = liked.some(item => item.id === song.id);
+    likeButton.textContent = isLiked ? "♥ Liked" : "♡ Like";
+    likeButton.classList.toggle("liked", isLiked);
+  }
   document.getElementById("openFullPlayerButton").setAttribute(
     "aria-label",
     `Open full-screen player for ${song.title}`
@@ -510,6 +520,19 @@ function rememberSong(song) {
   toast("Now playing: " + song.title);
 }
 
+function playSongList(songs) {
+  if (!Array.isArray(songs) || !songs.length) {
+    toast("This list has no songs.");
+    return;
+  }
+
+  activeQueue = songs.filter((song, index, all) =>
+    song && song.id && all.findIndex(item => item.id === song.id) === index
+  );
+  currentResults = activeQueue;
+  playSong(activeQueue[0].id);
+}
+
 function beginCrossfade() {
   const transition = pendingCrossfade;
   if (!transition || transition.started) return;
@@ -605,6 +628,11 @@ function updatePlayPauseButton(isPlaying) {
 }
 
 function getPlaybackQueue() {
+  if (activeQueue.length) {
+    return activeQueue.filter((song, index, all) =>
+      song && song.id && all.findIndex(item => item.id === song.id) === index
+    );
+  }
   const queue = [
     ...currentResults,
     ...recent,
@@ -638,10 +666,15 @@ function getUpcomingTracks(limit = 6) {
   }
 
   const currentIndex = queue.findIndex(item => item.id === song.id);
-  if (currentIndex < 0) return queue.slice(0, limit);
+  if (currentIndex < 0) {
+    return shuffleSongs(queue).slice(0, limit);
+  }
   const upcoming = queue.slice(currentIndex + 1);
   if (repeatMode === "all") {
     upcoming.push(...queue.slice(0, currentIndex + 1));
+  }
+  if (!activeQueue.length && upcoming.length > limit) {
+    return shuffleSongs(upcoming.filter(item => item.id !== song.id)).slice(0, limit);
   }
   return upcoming.slice(0, limit);
 }
@@ -1108,6 +1141,7 @@ function toggleLike(id) {
   }
 
   save(STORAGE.liked, liked);
+  if (currentSong && currentSong.id === id) showNowPlaying(currentSong);
 
   if (currentPage === "liked") renderPage();
   else if (currentPage === "search") renderSearchResults();
@@ -1121,15 +1155,41 @@ function createPlaylist() {
 
   if (!name || !name.trim()) return;
 
-  playlists.push({
+  const playlist = {
     id: Date.now().toString(),
     name: name.trim(),
     songs: []
-  });
+  };
+  playlists.push(playlist);
 
   save(STORAGE.playlists, playlists);
   toast("Playlist created!");
-  renderPage();
+  openPlaylist(playlist.id);
+}
+
+function openPlaylist(id) {
+  currentPlaylist = playlists.find(playlist => playlist.id === id) || null;
+  if (!currentPlaylist) {
+    navigate("playlists");
+    return;
+  }
+  const content = document.getElementById("content");
+  content.innerHTML = `
+    <button class="small-btn" data-action="backplaylists">← All Playlists</button>
+    <h1 class="page-title">${escapeHTML(currentPlaylist.name)}</h1>
+    <p class="muted">${currentPlaylist.songs.length} ${currentPlaylist.songs.length === 1 ? "song" : "songs"}</p>
+    ${currentPlaylist.songs.length
+      ? `<button class="primary-btn" data-action="playplaylist" data-id="${escapeHTML(currentPlaylist.id)}">▶ Play Playlist</button>`
+      : ""}
+    <br><br>
+    ${trackList(currentPlaylist.songs, currentPlaylist.id)}
+  `;
+}
+
+function playPlaylist(id) {
+  const playlist = playlists.find(item => item.id === id);
+  if (!playlist) return;
+  playSongList(playlist.songs);
 }
 
 function addToPlaylist(id) {
@@ -1258,6 +1318,7 @@ function trackList(songs, playlistId = null) {
       <div class="empty">
         <h3>No songs here yet</h3>
         <p>Search for music and start building your collection.</p>
+        ${playlistId ? `<button class="primary-btn" data-action="page" data-page="search">Search & Add Songs</button>` : ""}
       </div>
     `;
   }
@@ -1405,6 +1466,9 @@ function renderPage() {
       content.innerHTML = `
         <h1 class="page-title">Recently Played</h1>
         <p class="muted">Your listening history.</p>
+        ${recent.length
+          ? `<button class="primary-btn" data-action="playrecent">▶ Play All</button><br><br>`
+          : ""}
         ${trackList(recent)}
       `;
       break;
@@ -1423,11 +1487,16 @@ function renderPage() {
           <section class="section playlist-box">
             <div class="section-header">
               <h2>${escapeHTML(playlist.name)}</h2>
-              <button class="small-btn"
-                data-action="deleteplaylist"
-                data-id="${escapeHTML(playlist.id)}">
-                Delete
-              </button>
+              <div class="playlist-actions">
+                <button class="small-btn"
+                  data-action="openplaylist"
+                  data-id="${escapeHTML(playlist.id)}">Open</button>
+                <button class="small-btn"
+                  data-action="deleteplaylist"
+                  data-id="${escapeHTML(playlist.id)}">
+                  Delete
+                </button>
+              </div>
             </div>
             ${trackList(playlist.songs, playlist.id)}
           </section>
@@ -1489,8 +1558,16 @@ document.addEventListener("click", event => {
       toggleLike(id);
       break;
 
+    case "like-current":
+      if (currentSong) toggleLike(currentSong.id);
+      break;
+
     case "add":
       addToPlaylist(id);
+      break;
+
+    case "add-current":
+      if (currentSong) addToPlaylist(currentSong.id);
       break;
 
     case "browse":
@@ -1507,6 +1584,23 @@ document.addEventListener("click", event => {
 
     case "createplaylist":
       createPlaylist();
+      break;
+
+    case "openplaylist":
+      openPlaylist(id);
+      break;
+
+    case "backplaylists":
+      currentPlaylist = null;
+      navigate("playlists");
+      break;
+
+    case "playplaylist":
+      playPlaylist(id);
+      break;
+
+    case "playrecent":
+      playSongList(recent);
       break;
 
     case "deleteplaylist":
@@ -1655,6 +1749,13 @@ async function startAuthenticatedSession(user) {
 
 function showAuth(mode = "login", message = "") {
   const isRegister = mode === "register";
+  document.querySelectorAll("[data-password-toggle]").forEach(button => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    if (input) input.type = "password";
+    button.textContent = "Show";
+    button.setAttribute("aria-label", "Show password");
+    button.setAttribute("aria-pressed", "false");
+  });
   document.getElementById("authTitle").textContent = isRegister
     ? "Create your account"
     : "Welcome back";
@@ -1699,6 +1800,18 @@ function showAuthError(error) {
 
 document.querySelectorAll("[data-auth-mode]").forEach(button => {
   button.addEventListener("click", () => showAuth(button.dataset.authMode));
+});
+
+document.querySelectorAll("[data-password-toggle]").forEach(button => {
+  button.addEventListener("click", () => {
+    const input = document.getElementById(button.dataset.passwordToggle);
+    if (!input) return;
+    const isVisible = input.type === "text";
+    input.type = isVisible ? "password" : "text";
+    button.textContent = isVisible ? "Show" : "Hide";
+    button.setAttribute("aria-label", isVisible ? "Show password" : "Hide password");
+    button.setAttribute("aria-pressed", String(!isVisible));
+  });
 });
 
 async function submitAuthForm(form, mode) {

@@ -31,14 +31,25 @@ if (isProduction && !process.env.SESSION_SECRET) {
   throw new Error("SESSION_SECRET must be set in production.");
 }
 
-const sessionSecret = process.env.SESSION_SECRET ||
-  crypto.randomBytes(48).toString("hex");
+fs.mkdirSync(dataDirectory, { recursive: true });
 
 if (!process.env.SESSION_SECRET) {
-  console.warn("Using a temporary development session secret; sessions reset on restart.");
+  const secretFile = path.join(dataDirectory, ".session-secret");
+  try {
+    if (!fs.existsSync(secretFile)) {
+      fs.writeFileSync(secretFile, crypto.randomBytes(48).toString("hex"), {
+        encoding: "utf8",
+        mode: 0o600
+      });
+    }
+    process.env.SESSION_SECRET = fs.readFileSync(secretFile, "utf8").trim();
+  } catch (error) {
+    console.warn("Using a temporary development session secret:", error.message);
+  }
 }
 
-fs.mkdirSync(dataDirectory, { recursive: true });
+const sessionSecret = process.env.SESSION_SECRET ||
+  crypto.randomBytes(48).toString("hex");
 
 const database = new Database(path.join(dataDirectory, "sonora.sqlite"));
 database.pragma("journal_mode = WAL");
@@ -131,7 +142,7 @@ const sessionCookie = {
   httpOnly: true,
   secure: isProduction,
   sameSite: "lax",
-  maxAge: 7 * 24 * 60 * 60 * 1000,
+  maxAge: 30 * 24 * 60 * 60 * 1000,
   path: "/"
 };
 

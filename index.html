@@ -30,7 +30,11 @@
       <label for="loginEmail">Email</label>
       <input id="loginEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
       <label for="loginPassword">Password</label>
-      <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+      <div class="password-field">
+        <input id="loginPassword" name="password" type="password" autocomplete="current-password" required>
+        <button class="password-toggle" type="button" data-password-toggle="loginPassword"
+                aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
       <button class="primary-btn auth-submit" type="submit">Sign in</button>
       <p class="auth-switch">New to SONORA? <button type="button" data-auth-mode="register">Create an account</button></p>
     </form>
@@ -41,7 +45,11 @@
       <label for="registerEmail">Email</label>
       <input id="registerEmail" name="email" type="email" autocomplete="email" maxlength="254" required>
       <label for="registerPassword">Password</label>
-      <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+      <div class="password-field">
+        <input id="registerPassword" name="password" type="password" autocomplete="new-password" minlength="8" maxlength="72" required>
+        <button class="password-toggle" type="button" data-password-toggle="registerPassword"
+                aria-label="Show password" aria-pressed="false">Show</button>
+      </div>
       <small class="password-hint">Use at least 8 characters (72-byte maximum).</small>
       <button class="primary-btn auth-submit" type="submit">Create account</button>
       <p class="auth-switch">Already have an account? <button type="button" data-auth-mode="login">Sign in</button></p>
@@ -172,6 +180,12 @@
           </div>
           <button id="fullPlayerLyricsButton" class="lyrics-button" type="button"
                   aria-expanded="false" aria-controls="lyricsPanel">Lyrics</button>
+        </div>
+        <div class="full-player-actions">
+          <button id="fullPlayerLikeButton" class="small-btn" type="button"
+                  data-action="like-current">♡ Like</button>
+          <button id="fullPlayerPlaylistButton" class="small-btn" type="button"
+                  data-action="add-current">+ Add to Playlist</button>
         </div>
         <div class="full-player-controls">
           <button id="modalPreviousButton" class="player-control" type="button" aria-label="Previous song">‹</button>

@@ -132,6 +132,34 @@ input:focus-visible {
   border-color: var(--accent);
 }
 
+.password-field {
+  position: relative;
+  width: 100%;
+}
+
+.password-field input {
+  padding-right: 68px;
+}
+
+.password-toggle {
+  position: absolute;
+  top: 50%;
+  right: 8px;
+  transform: translateY(-50%);
+  border: 0;
+  padding: 7px 8px;
+  border-radius: 7px;
+  color: var(--muted);
+  background: transparent;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.password-toggle:hover,
+.password-toggle[aria-pressed="true"] {
+  color: var(--accent);
+}
+
 .auth-submit {
   width: 100%;
   margin-top: 24px;
@@ -777,6 +805,18 @@ input:focus-visible {
   max-width: 650px;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
+}
+
+.playlist-actions,
+.full-player-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.full-player-actions {
+  margin: -10px 0 4px;
 }
 
 .empty {
