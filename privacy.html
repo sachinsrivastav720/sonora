@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="How SONORA collects, stores, uses, and protects personal data.">
+  <title>Privacy Policy | SONORA</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body class="legal-page">
+  <main class="legal-shell">
+    <a class="legal-brand" href="/" aria-label="SONORA home">
+      <span class="brand-icon">S</span>
+      <span>SONORA</span>
+    </a>
+    <article class="legal-card">
+      <p class="eyebrow">LEGAL</p>
+      <h1>Privacy Policy</h1>
+      <p class="legal-lead">Effective date: December 23, 2026</p>
+
+      <section>
+        <h2>1. About this policy</h2>
+        <p>This Privacy Policy explains how SONORA handles information in the SONORA music web application. It covers account data, music-library data, search requests, session information, third-party services, and available data controls.</p>
+      </section>
+
+      <section>
+        <h2>2. Information we collect</h2>
+        <ul>
+          <li><strong>Account information:</strong> name, email address, and a securely hashed password. Plain-text passwords are not stored.</li>
+          <li><strong>Music library information:</strong> liked songs, recently played songs, playlists, song IDs, titles, artists, and thumbnails used in the app.</li>
+          <li><strong>Session and security information:</strong> server-side session identifiers, CSRF protection tokens, login state, and session expiration data.</li>
+          <li><strong>Search and lyrics requests:</strong> search terms and song/artist details sent to server endpoints so the app can use YouTube and Genius services.</li>
+        </ul>
+      </section>
+
+      <section>
+        <h2>3. How we use information</h2>
+        <p>We use information to authenticate accounts, maintain secure sessions, save and sync music libraries, provide search and playback features, prevent abuse, and operate the service. We do not sell personal information or use account information for unrelated advertising profiles.</p>
+      </section>
+
+      <section>
+        <h2>4. Storage and retention</h2>
+        <p>SONORA stores account records, session records, and library JSON in a local SQLite database under the server's <code>data</code> directory. Local browser storage may contain copies of library preferences. Sessions remain active for up to 30 days and may expire sooner when a user signs out or the server deletes expired sessions.</p>
+        <p>Passwords are hashed using bcrypt. API keys for YouTube and Genius are kept in server environment variables and are not exposed to the browser. Session data is stored in HTTP-only cookies and protected with CSRF checks.</p>
+      </section>
+
+      <section>
+        <h2>5. Third-party services</h2>
+        <p>The app uses YouTube services for music search and embedded playback. Search queries are processed through the YouTube Data API, and YouTube may receive information under its own terms and privacy policy. The app may use Genius for matching lyrics pages. Genius access is handled server-side, and only a public result URL is returned to the browser.</p>
+        <p>If Google AdSense or Google Fonts is enabled on a deployment, those providers may collect data such as IP address, browser information, cookies, or ad interaction data according to their own privacy policies. Current hosting providers may also receive standard server-log information.</p>
+      </section>
+
+      <section>
+        <h2>6. Cookies and browser storage</h2>
+        <p>The SONORA session cookie is used to keep you signed in and is HTTP-only. It is marked Secure when the app runs in production over HTTPS. Library data may also be cached in browser local storage to improve availability. You may clear browser data or sign out to remove device-side library copies.</p>
+      </section>
+
+      <section>
+        <h2>7. Sharing and disclosure</h2>
+        <p>SONORA does not sell personal data or share it for independent marketing. Information may be processed by infrastructure providers, only as needed to host and operate the service, or disclosed if required by law or needed to protect users and the service.</p>
+      </section>
+
+      <section>
+        <h2>8. Data deletion and your choices</h2>
+        <p>You may remove liked songs, delete playlists and recently played entries, and sign out at any time. Signing out ends the current session. To request deletion of an account or correction of account data, use the <a href="/contact">Contact page</a>. Account-deletion requests should come from the email address associated with the account.</p>
+      </section>
+
+      <section>
+        <h2>9. Children and public use</h2>
+        <p>SONORA is not intended to knowingly collect information from children who are not permitted to use the service under their local laws. Third-party music content may contain age or regional restrictions applied by the provider.</p>
+      </section>
+
+      <section>
+        <h2>10. Policy updates and contact</h2>
+        <p>We may update this policy as features, providers, or legal requirements change. Material updates should be identified by changing the effective date above. Questions or privacy requests can be sent through the <a href="/contact">Contact page</a>.</p>
+      </section>
+
+      <div class="legal-links">
+        <a href="/about">About Us</a>
+        <a href="/contact">Contact Us</a>
+        <a href="/">Back to SONORA</a>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
