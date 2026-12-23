@@ -617,8 +617,13 @@ app.get("/", (req, res) => {
   res.sendFile(path.join(__dirname, "index.html"));
 });
 
-app.get(["/style.css", "/script.js"], (req, res, next) => {
-  res.sendFile(path.join(__dirname, req.path.slice(1)), error => {
+const staticFiles = {
+  "/style.css": path.join(__dirname, "style.css"),
+  "/script.js": path.join(__dirname, "script.js")
+};
+
+app.get(Object.keys(staticFiles), (req, res, next) => {
+  res.sendFile(staticFiles[req.path], error => {
     if (error) next(error);
   });
 });
