@@ -357,21 +357,16 @@ app.get("/api/music/search", requireUser, musicSearchRateLimit, async (req, res)
     });
   }
 
-// Define static YouTube search parameters once
-const YOUTUBE_SEARCH_STATIC_PARAMS = {
-  part: "snippet",
-  type: "video",
-  videoCategoryId: "10",
-  videoEmbeddable: "true",
-  maxResults: "18"
-};
-
-const params = new URLSearchParams({
-  ...YOUTUBE_SEARCH_STATIC_PARAMS,
-  q: query,
-  regionCode: "IN",
-  key: process.env.YOUTUBE_API_KEY
-});
+  const params = new URLSearchParams({
+    part: "snippet",
+    q: query,
+    type: "video",
+    videoCategoryId: "10",
+    videoEmbeddable: "true",
+    maxResults: "18",
+    regionCode: "IN",
+    key: process.env.YOUTUBE_API_KEY
+  });
 
   try {
     const signal = AbortSignal.timeout(10000);
