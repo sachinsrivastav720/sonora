@@ -52,7 +52,7 @@ database.exec(`
     password_hash TEXT NOT NULL,
     library_json TEXT,
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
-  });
+  );
 
   CREATE TABLE IF NOT EXISTS sessions (
     sid TEXT PRIMARY KEY,
