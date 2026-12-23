@@ -1409,6 +1409,18 @@ function homePage() {
         </button>
       </div>
     </section>
+
+    <footer class="frontend-legal">
+      <div>
+        <p class="eyebrow">SONORA</p>
+        <p>Your music. Your world.</p>
+      </div>
+      <nav aria-label="SONORA information">
+        <a href="/about">About Us</a>
+        <a href="/privacy">Privacy Policy</a>
+        <a href="/contact">Contact Us</a>
+      </nav>
+    </footer>
   `;
 }
 

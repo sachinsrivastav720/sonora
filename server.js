@@ -639,7 +639,10 @@ app.get("/", (req, res) => {
 
 const staticFiles = {
   "/style.css": path.join(__dirname, "style.css"),
-  "/script.js": path.join(__dirname, "script.js")
+  "/script.js": path.join(__dirname, "script.js"),
+  "/about": path.join(__dirname, "about.html"),
+  "/privacy": path.join(__dirname, "privacy.html"),
+  "/contact": path.join(__dirname, "contact.html")
 };
 
 app.get(Object.keys(staticFiles), (req, res, next) => {
