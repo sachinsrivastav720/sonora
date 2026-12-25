@@ -11,9 +11,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-</head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"></head>
 <body>
-
+  
 <section id="authShell" class="auth-shell" aria-labelledby="authTitle">
   <div class="auth-card">
     <div class="auth-brand">
@@ -157,6 +157,12 @@
   </div>
 
   <div class="player-tools">
+    <button id="autoMixToggle" class="auto-mix-toggle" type="button"
+            aria-pressed="false" aria-label="AutoMix off"
+            title="Enables two-deck audio mixing; YouTube streams use the existing crossfade path.">
+      <span class="auto-mix-icon" aria-hidden="true">↗</span>
+      <span>AutoMix</span>
+    </button>
     <button id="lyricsButton" class="lyrics-button" type="button"
             aria-expanded="false" aria-controls="lyricsPanel">Lyrics</button>
     <div class="volume-control">
@@ -207,6 +213,8 @@
                   data-action="like-current">♡ Like</button>
           <button id="fullPlayerPlaylistButton" class="small-btn" type="button"
                   data-action="add-current">+ Add to Playlist</button>
+          <button id="setCurrentAutoMixSourceButton" class="small-btn" type="button"
+                  disabled>Set audio URL</button>
         </div>
         <div class="full-player-controls">
           <button id="modalPreviousButton" class="player-control" type="button" aria-label="Previous song">‹</button>
@@ -225,6 +233,12 @@
                   aria-checked="true" aria-label="Crossfade">
             <span class="mode-toggle-track" aria-hidden="true"><span></span></span>
             <span>Crossfade</span>
+          </button>
+          <button id="fullPlayerAutoMixToggle" class="mode-toggle" type="button" role="switch"
+                  aria-checked="false" aria-label="AutoMix off"
+                  title="Enables two-deck audio mixing; YouTube streams use the existing crossfade path.">
+            <span class="mode-toggle-track" aria-hidden="true"><span></span></span>
+            <span>AutoMix</span>
           </button>
           <button id="shuffleToggle" class="repeat-toggle" type="button"
                   aria-pressed="false" aria-label="Shuffle off">
@@ -252,6 +266,22 @@
     </div>
   </section>
 </div>
+
+<dialog id="audioSourceDialog" class="audio-source-dialog"
+        aria-labelledby="audioSourceHeading">
+  <form id="audioSourceForm">
+    <h2 id="audioSourceHeading">AutoMix audio source</h2>
+    <p id="audioSourceTrackName" class="audio-source-track"></p>
+    <label for="audioSourceUrl">Direct audio URL</label>
+    <input id="audioSourceUrl" name="audioUrl" type="url" inputmode="url"
+           autocomplete="off" placeholder="https://example.com/track.mp3" required>
+    <p class="audio-source-help">The server must allow browser CORS access. YouTube watch URLs are not direct audio sources.</p>
+    <div class="audio-source-actions">
+      <button id="cancelAudioSourceButton" class="small-btn" type="button">Cancel</button>
+      <button class="primary-btn" type="submit">Save URL</button>
+    </div>
+  </form>
+</dialog>
 
 <section id="lyricsPanel" class="lyrics-panel" aria-label="Genius lyrics" hidden>
   <header class="lyrics-header">
